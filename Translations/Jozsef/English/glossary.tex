@@ -13,12 +13,18 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[main=english,hungarian]{babel}
-\AddToHook{begindocument}[test]{\catcode\string``=12 }
-\DeclareHookRule{begindocument}{test}{before}{babel}
 \usepackage{ebgaramond}
 \usepackage{microtype}
 \usepackage[final]{pdfpages}
 \usepackage{hyphenat}
+
+\usepackage{stmaryrd}
+
+\newcommand{\etym}[1]{%
+  \nobreak\ensuremath{\llbracket}\nobreak%
+  #1%
+  \nobreak\ensuremath{\rrbracket}\nobreak
+}
 
 \frenchspacing  % Follow French conventions after a period
 \hfuzz 2pt      % Do not report overhang less than 2pt
@@ -36,59 +42,60 @@ to \\
 \maketitle
 
 \noindent \textbf{\large A} \\
-\textbf{abban} pron. `in that', e.g. \emph{Abban a házban lakom.} `I live in that
-house' (\emph{az} `that' + inessive \emph{-ban} `in')\\
-\textbf{ablakok} `windows' (\emph{ablak} `window' + pl. \emph{-ok}) \\
-\textbf{adott} `he gave' (vb. \emph{ad} `give' + 3rd
-pers. sg. ind. past. indef.) \\
+\textbf{abban} demonstrative pron. `in that', e.g. \emph{Abban a házban lakom.}
+`I live in that house.' \etym{\emph{az} `that' + inessive \emph{-ban} `in'}\\
+\textbf{ablakok} `windows' \etym{\emph{ablak} `window' + pl. \emph{-(o)k}} \\
+\textbf{adott} `(s)he gave' \etym{vb. \emph{ad} `give' + 3rd
+pers. sg. ind. past. indef.} \\
 \textbf{ahhoz} adv. `to that' \textbar\textbar{} `for it/that (purpose)',
-e.g. \emph{Ahhoz idő kell.} `It/that takes time.' (\emph{az} `that' +
-allative \emph{-hoz} `toward') \\
+e.g. \emph{Ahhoz idő kell.} `It/that takes time.' \etym{\emph{az} `that' +
+allative \emph{-hoz} `towards'} \\
 \textbf{ahogy} adv. `as, the way', e.g. \emph{Ahogy tudom.} `As far as I know.'
-\textbar\textbar{} `as soon as' (\emph{az} `that' +
-\emph{hogy} `how'), syn. \emph{amint} \\
+\textbar\textbar{} `as soon as' \etym{\emph{az} `that' +
+\emph{hogy} `how'}, syn. \emph{amint}. \\
 \textbf{ahol} adv. `where', e.g. \emph{A város, ahol elünk.} `The town where we
-live.' (art. \emph{az} + interr. adv. \emph{hol} `where') \\
-\textbf{ajkad} archaic `your lip(s)' (archaic \emph{ajk} `lip', syn. \emph{ajak} +
-2nd pers. sg. poss. single\hyp{}poss. \emph{-ad}), syn \emph{ajakad}\\
-\textbf{ajkaimon} archaic `on my lips' (archaic \emph{ajk} `lip', syn. \emph{ajak}
+live.' \etym{art. \emph{az} + interr. adv. \emph{hol} `where'} \\
+\textbf{ajkad} archaic `your lip(s)' \etym{archaic \emph{ajk} `lip', syn. \emph{ajak} +
+2nd pers. sg. poss. single\hyp{}poss. \emph{-ad}}, syn \emph{ajakad}\\
+\textbf{ajkaimon} archaic `on my lips' \etym{archaic \emph{ajk} `lip', syn. \emph{ajak}
 + 1st pers. sg. poss. mult.\hyp{}poss. \emph{-aim} + superessive \emph{-on}
-`on'), syn. \emph{ajakaimon}\\
-\textbf{akár} adv. comp. `just/quite like', e.g. \emph{Olyan, akár az anyja.}
-`He is just like his mother.' \textbar\textbar{} adv. comp. e.g. \emph{akár igen,
+`on'}, syn. \emph{ajakaimon}\\
+\textbf{akár} comparative adv. `just/quite like', e.g. \emph{Olyan, akár az anyja.}
+`He is just like his mother.' \textbar\textbar{} comparative adv. e.g. \emph{akár igen,
 akár nem} `whether or not', \emph{Akár így, akár úgy.} `One way or the other.'
 \textbar\textbar{} permission, e.g. \emph{Akár most mindjárt.} `At once if you
 like.'\\
-\textbf{akárhogyan} adv. `however, anyway' (\emph{akár} `just like' +
-\emph{hogy\-an} `how'), syn. \emph{akárhogy} \\
-\textbf{akarja} `he wants' (\emph{akar} vb. `want' + 3rd
-pers. sg. ind. pres. indef. \emph{-ja}) \\
-\textbf{akarod} `you want' (\emph{akar} vb. `want' + 2nd
-pers. sg. ind. pres. def. \emph{-od}) \\
-\textbf{aki} rel. pron. `who (sg.)', e.g. \emph{aki csak} `whoever', \emph{A
+\textbf{akárhogyan} adv. `however, anyway' \etym{\emph{akár} `just like' +
+\emph{hogy\-an} `how'}, syn. \emph{akárhogy} \\
+\textbf{akarja} `(s)he wants' \etym{\emph{akar} vb. `want' + 3rd
+pers. sg. ind. pres. indef. \emph{-ja}} \\
+\textbf{akarod} `you want' \etym{\emph{akar} vb. `want' + 2nd
+pers. sg. ind. pres. def. \emph{-od}} \\
+\textbf{aki} relative pron. `who (sg.)', e.g. \emph{aki csak} `whoever', \emph{A
 lány, aki énekel, a húgom.} `The girl who is singing is my younger sister.' \\
-\textbf{akik} rel. pron. `who (pl.)' (rel. pron. \emph{aki} `who' +
-pl. \emph{-k}) \\
-\textbf{akiket} rel. pron. `whom (pl.)' (\emph{aki} `who' + pl. \emph{-k} +
-acc. \emph{-et}), e.g. \emph{Az emberek, akiket látok, barátaim.} `The people I
+\textbf{akik} relative pron. `who (pl.)' \etym{relative pron. \emph{aki} `who' +
+pl. \emph{-k}} \\
+\textbf{akiket} relative pron. `whom (pl.)' \etym{\emph{aki} `who' + pl. \emph{-k} +
+acc. \emph{-(e)t}}, e.g. \emph{Az emberek, akiket látok, barátaim.} `The people I
 see are my friends.' \\
-\textbf{akinek} rel. pron. `to/for whom (sg.)' \textbar\textbar{} `whose (sg.)'
-(pron. \emph{aki} `who' + dative \emph{-nek}, that is, recipient or possessor),
+\textbf{akinek} relative pron. `to/for whom (sg.)' \textbar\textbar{} `whose (sg.)'
+\etym{pron. \emph{aki} `who' + dative \emph{-nek}, that is, recipient or possessor},
 e.g. \emph{A fiú, akinek írtam.} `The boy to whom I wrote.'; \emph{A nő, akinek
 segítettem.} `The woman [for whom] I helped.'; \emph{A nő, akinek a fia orvos.}
 `The woman whose son is a physician.' \\
-\textbf{akiknek} rel. pron. `to/for whom (pl.)' \textbar\textbar{} `whose (pl.)'
-(pron. \emph{aki} `who' + pl. \emph{-k} + dative \emph{-nek}, that is, recipient
-or possessor), e.g. \emph{Az embereknek, akiknek írtam, válaszoltak.} `The
+\textbf{akiknek} relative pron. `to/for whom (pl.)' \textbar\textbar{} `whose (pl.)'
+\etym{pron. \emph{aki} `who' + pl. \emph{-k} + dative \emph{-nek}, that is, recipient
+or possessor}, e.g. \emph{Az embereknek, akiknek írtam, válaszoltak.} `The
 people to whom I wrote replied.' \\
-\textbf{akkor} adv. `then, at the/that time' (\emph{az} `that' + \emph{-kor}
-`time, at the time of'), e.g. \emph{Az akkor volt.} `That was a long time ago.'\\
+\textbf{akkor} adv. `then, at the/that time' \etym{\emph{az} `that' + \emph{-kor}
+`time, at the time of'}, e.g. \emph{Az akkor volt.} `That was a long time ago.'\\
 \textbf{alatt} adj./post. [location] `under, below, underneath, beneath'
-(\emph{al-} `lower part, below' + locative \emph{-att}), e.g. \emph{Az aztal alatt
-vagyok.} `I am under the table.' \textbar\textbar{} [in time] `during, in the
-course of', e.g. \emph{Óra allat beszélgetett.} `He spoke during the lesson.'\\
+\etym{\emph{al-} `lower part, below' + locative \emph{-(a)tt}}, e.g. \emph{Az
+aztal alatt vagyok.} `I am under the table.' \textbar\textbar{} [in time]
+`during, in the course of', e.g. \emph{Óra allat beszélgetett.} `He spoke during
+the lesson.' \\
 \textbf{alattam} post. `under me, below me, beneath me' (\emph{al-} `lower
-part, below' + locative \emph{-att} + 1st
+part, below' + locative \emph{-(a)tt} + 1st
 pers. sg. poss. single\hyp{}poss. \emph{-am}') \\
 \textbf{alhatnék} `I could sleep' (inf. vb. \emph{alszik}
 `to sleep' + 1st pers. sg. pot. \emph{-hat} `can, may, be able to' +
@@ -107,7 +114,7 @@ obsolete ablative \emph{-l} `from'), e.g. \emph{Az azstal alól.} `From under th
 table.'\\
 \textbf{alusznak} `they sleep' (vb. \emph{alszik} `to sleep' + 3rd
 pers. pl. ind. pres. indef. \emph{-nak}) \\
-\textbf{ami} rel. pron. `which, that, what' (thing, animal, whole statement as
+\textbf{ami} relative pron. `which, that, what' (thing, animal, whole statement as
 subject), e.g. \emph{Ami fontos, az a szeretet.} `What matters is love.' \\
 \textbf{amíg} adv. `while, as long as, until', e.g. \emph{Amíg főzök, zenét
 hallgatok.} `While I cook, I listen to music.' \emph{Várj, amíg vissza nem
@@ -119,13 +126,14 @@ adv. `as',  e.g. \emph{Úgy dolgozz, amint mutatom.} `Do it as I show you.' Syn.
 \textbf{amióta} adv. (ever) since (\emph{az} + pron. \emph{mi} `which, that'
 + \emph{óta} `since (a point in time)'), e.g. \emph{Amióta csak.} `Ever since.'
 \\
-\textbf{amire} conj, \emph{ami} `that, which' + subl. \emph{-re} `onto' \\
+\textbf{amire} conj. \emph{ami} `that, which' + sublative \emph{-re} `on[to]' \\
 \textbf{amott} adv. `there, over there, far away' \\
-\textbf{ampát} \emph{ampa} `bucket' + acc. \emph{-t} \\
+\textbf{ampát} archaic \emph{ampa} `bucket' (nowadays \emph{vödör}) +
+acc. \emph{-t} \\
 \textbf{annak} art. \emph{az} `that' + attr. poss. \emph{-nak}
   $\rightarrow$ \emph{annak} \\
 \textbf{annyi} pron. `so much, so many' \\
-\textbf{annyira} pron. \emph{annyi} + subl. \emph{-ra}
+\textbf{annyira} pron. \emph{annyi} + sublative \emph{-ra}
 `on[to]' $\rightarrow$ adv. `so much' \\
 \textbf{anyám} \emph{anya} `mother' + 1st
 pers. sg. poss. single\hyp{}poss. \emph{-m} \\
@@ -133,15 +141,15 @@ pers. sg. poss. single\hyp{}poss. \emph{-m} \\
 pers. sg. poss. single\hyp{}poss. \emph{-ja} \\
 \textbf{anyókára} \emph{anyó} `elderly woman' + dim. \emph{-ka} (term
 of endearment; rare. term of address to the wife by her husband in old
-age) + subl. \emph{-ra} `on[to]' \\
+age) + sublative \emph{-ra} `on[to]' \\
 \textbf{apja} \emph{apa} `father' + 3rd
 pers. sg. poss. single\hyp{}poss. \emph{-ja} \\
-\textbf{arany} `gold, golden' \\
+\textbf{arany} `gold' \textbar\textbar{} adj. `golden' \\
 \textbf{aranykeretben} \emph{arany} `gold' + \emph{keret} `frame' +
 inessive \emph{-ben} `in' \\
 \textbf{asztalomat} \emph{asztal} `table' + 1st
-pers. sg. poss. single\hyp{}poss. \emph{-om} + acc. \emph{-at} \\
-\textbf{asszony} `lady' \\
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} + acc. \emph{-(a)t} \\
+\textbf{asszony} `matron' \\
 \textbf{autó} `car' \\
 \textbf{azért} art. \emph{az} `that' + causal \emph{-ért}
 $\rightarrow$ adv. `for that reason, that is why' \\
@@ -153,9 +161,9 @@ $\rightarrow$ `since then' \\
 %%
 \ \\
 \noindent \textbf{\large Á} \\
-\textbf{ág} `branch' + acc. \emph{-at} \\
-\textbf{ágra} \emph{ág} `branch' + subl. \emph{-ra}
-`onto' \\
+\textbf{ág} `branch' + acc. \emph{-(a)t} \\
+\textbf{ágra} \emph{ág} `branch' + sublative \emph{-ra}
+`on[to]' \\
 \textbf{ágról} \emph{ág} `branch' + delat. \emph{-ról} `off, from' \\
 \textbf{ágy} `bed' \\
 \textbf{ágyban} `bed' + inessive \emph{-ban} `in' \\
@@ -182,7 +190,7 @@ poss. pl. \emph{-i} + 1st pers. sg. pers. \emph{-m} \\
 \textbf{álmaimban} \emph{álom} `dream' + 1st pers. sg. poss. \emph{-a}
 + poss. pl. \emph{-i} + 1st pers. sg. pers. \emph{-m} +
   inessive \emph{-ban} `in' $\rightarrow$ \emph{álmaimban} \\
-\textbf{álmot} \emph{álom} `dream' + acc. \emph{-ot} \\
+\textbf{álmot} \emph{álom} `dream' + acc. \emph{-(o)t} \\
 \textbf{álmukban} \emph{álom} `dream'+ 3rd
 pers. pl. poss. single\hyp{}poss. \emph{-uk} + inessive \emph{-ban} `in' \\
 \textbf{ám} poetic, interj. contrad. `but' \\
@@ -211,9 +219,9 @@ actions)' etc. + 3rd pers. sg. ind. pres. indef. \\
 \textbf{baltája} \emph{balta} `axe' + 3rd
 pers. sg. sing. single\hyp{}poss. \emph{-ja} \\
 \textbf{bambát} \emph{bamba} `dim\hyp{}witted, fool' +
-acc. \emph{-at} \\
+acc. \emph{-(a)t} \\
 \textbf{barátom} \emph{barát} `friend' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-om} \\
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} \\
 \textbf{barom} archaic `head of cattle'  \\
 \textbf{bámultam} vb. \emph{bámul} `to admire, to gaze upon' + 1st
 pers. sg. ind. past indef. \\
@@ -265,29 +273,29 @@ pers. sg. pot. ind. pres. def. \\
 \textbf{békés} \emph{béke} `peace' + adj.\hyp{}forming \emph{-s}
 $\rightarrow$ `peaceful' \\
 \textbf{békességet} \emph{béke} `peace' + abst. noun\hyp{}forming
-  \emph{-ség} + acc. \emph{-et} \\
+  \emph{-ség} + acc. \emph{-(e)t} \\
 \textbf{bérház} \emph{bér} `rental' + \emph{ház} `house' $\rightarrow$
 `tenement' \\
 \textbf{bicegve} vb. \emph{biceg} `to limp, to wobble, to halt' +
 adv. part. \emph{-ve} \\
 \textbf{bilincseket} \emph{bilincs} `handcuff, shackle' +
-pl. \emph{-ek} + acc. \emph{-et} \\
+pl. \emph{-ek} + acc. \emph{-(e)t} \\
 \textbf{biz} adv. `indeed' \\
 \textbf{bizonyosabbat} adj. \emph{bizonyos} `certain' +
 comp. \emph{-abb} `more' + acc. \emph{-t} \\
 \textbf{bíztam} vb. \emph{bíz} `to entrust smth (to smb)' \\
-\textbf{bocsánatot} \emph{bocsánat} `pardon' + acc. \emph{-ot} \\
+\textbf{bocsánatot} \emph{bocsánat} `pardon' + acc. \emph{-(o)t} \\
 \textbf{bogai} \emph{bog} `knot' + 3rd
 pers. sg. poss. mult.\hyp{}poss. \emph{-ai} \\
 \textbf{bogarak} \emph{bogár} `beetle' + pl. \emph{-ak}
   $\rightarrow$ \emph{bogarak} \\
-\textbf{bogáncsokat} \emph{bogáncs} `thistle' + pl. \emph{-ok} +
-acc. \emph{-at} \\
+\textbf{bogáncsokat} \emph{bogáncs} `thistle' + pl. \emph{-(o)k} +
+acc. \emph{-(a)t} \\
 \textbf{bokra} \emph{bokor} `shrub, bush' + 3rd
 pers. sg. single\hyp{}poss. poss. \emph{-a} \\
 \textbf{bokron} \emph{bokor} `shrub, bush' + super. \emph{-on} `on' \\
 \textbf{boldogságot} adj. \emph{boldog} `happy' + noun\hyp{}forming
-  \emph{-ság} (state of being) + acc. \emph{-ot} \\
+  \emph{-ság} (state of being) + acc. \emph{-(o)t} \\
 \textbf{bolond} adj. `silly, foolish' \\
 \textbf{bolyong} vb. `to wander' + 3rd pers. sg. ind. pres. indef. \\
 \textbf{borítja} vb. \emph{borít} `to cover' + 3rd
@@ -295,20 +303,20 @@ pers. sg. ind. pres. def. \emph{-ja} \\
 \textbf{bólintott} vb. \emph{bólint} `to nod' + 3rd
 pers. sg. ind. past indef. \\
 \textbf{bólintva}  vb. \emph{bólint} `to nod' + adv. part. \emph{-va} \\
-\textbf{buckákra} \emph{bucka} `dune' + subl. sg. \emph{-ra} `onto, to' \\
+\textbf{buckákra} \emph{bucka} `dune' + sublative \emph{-ra} `on[to]' \\
 \textbf{bujtam} vb. \emph{bújik} `to hide' + 1st pers. sg. ind. past
 indef. \\
 \textbf{burkolózom} vb. \emph{burkol} `to wrap, cover' +
 freq.\hyp{}reflex. \emph{-ózik} $\rightarrow$ inf. \emph{burkolózik}
 `wrap oneself' + 1st pers. sg. ind. pres. indef. \emph{-ózom} \\
-\textbf{búrok} \emph{búr} `Boer' + pl. \emph{-ok} \\
+\textbf{búrok} \emph{búr} `Boer' + pl. \emph{-(o)k} \\
 \textbf{búsuljatok} \emph{bú} `sorrow' + adj.\hyp{}forming \emph{-s}
 + vb.\hyp{}forming \emph{-ul} $\rightarrow$ vb. \emph{búsul} `to be
 sad' (obsolete `to be angry') + 2nd pers. pl. ind. pres. \emph{-jatok} \\
-\textbf{búval} literary \emph{bú} `sorrow, grief' + instr. \emph{-val}
+\textbf{búval} literary \emph{bú} `sorrow, grief' + instrumental \emph{-val}
 `with' \\
 \textbf{búzaföldekkel} \emph{búza} `wheat' + \emph{föld} `land, field'
-+ pl. \emph{-ek} + instr. \emph{-kel} \\
++ pl. \emph{-ek} + instrumental \emph{-kel} \\
 \textbf{büszke} adj. `proud' \\
 %%
 \ \\
@@ -331,7 +339,7 @@ vb. ending `to tickle (playful courtship)' \\
 \textbf{csillag} `star' \\
 \textbf{csillagfellegek} \emph{csillag} `star' + literary \emph{felleg}
 `cloud' + pl. \emph{-ek} \\
-\textbf{csillagok} \emph{csillag} `star' + pl. \emph{-ok} \\
+\textbf{csillagok} \emph{csillag} `star' + pl. \emph{-(o)k} \\
 \textbf{csillan} vb. `to sparkle, glitter' + 3rd pers. sg. ind. pres. \\
 \textbf{csillognak} vb. \emph{csillog} `to glitter' + 3rd
 pers. pl. ind. pres. indef. \\
@@ -365,9 +373,9 @@ deadj. adv.\hyp{}forming suffix \emph{-n} $\rightarrow$ `merely, only' \\
 \textbf{darab} `piece (self\hyp{}contained, not as a fraction of
   smth, like in the theatre)' \\
 \textbf{darabokra} adv. \emph{darab} `piece, chunk (self\hyp{}contained)' +
-  pl. \emph{-ok} + subl. \emph{-ra} `on[to]' \\
+  pl. \emph{-(o)k} + sublative \emph{-ra} `on[to]' \\
 \textbf{de} adv. `how!' \textbar\textbar{} conj. `but, surely'
-\textbf{deszkát} \emph{deszk} `board' + acc. \emph{-át} \\
+\textbf{deszkát} \emph{deszka} `board' + acc. \emph{-t} \\
 \textbf{determinált} Latin \emph{determinare} + vb.\hyp{}forming \emph{-ál}
 `to determine' + past part. \emph{-t} \\
 \textbf{dél} `noon, south (sg.)' \\
@@ -406,15 +414,15 @@ pers. sg. ind. pres. def. \emph{-om} \\
 \textbf{ebed} noun. \emph{eb} `dog' + 2nd
 pers. sg. single\hyp{}poss. poss. $\rightarrow$ `your dog' \\
 \textbf{egek} \emph{ég} `sky' + pl. \emph{-ek} \\
-\textbf{egekre} \emph{ég} `sky' + pl. \emph{-ek} + subl. \emph{-re} `onto' \\
-\textbf{egeret} \emph{egér} `mouse' + acc. \emph{-et}
+\textbf{egekre} \emph{ég} `sky' + pl. \emph{-ek} + sublative \emph{-re} `on[to]' \\
+\textbf{egeret} \emph{egér} `mouse' + acc. \emph{-(e)t}
 $\rightarrow$ \emph{egeret} \\
-\textbf{eget} \emph{ég} `sky' + acc. \emph{-et} $\rightarrow$
+\textbf{eget} \emph{ég} `sky' + acc. \emph{-(e)t} $\rightarrow$
   \emph{eget} \\
 \textbf{egész} adj. `complete, whole, healthy' \textbar\textbar{}
 adv. `wholly' \\
 \textbf{egészet} \emph{egész} `whole, healthy, complete' +
-acc. \emph{-et} \\
+acc. \emph{-(e)t} \\
 \textbf{egy} `one' \\
 \textbf{egyben-másban} pron. \emph{egymás} + inessive \emph{-ben/-ban}
 `in' $\rightarrow$ `in some ways' \\
@@ -435,7 +443,7 @@ another' + super. \emph{-on} `on' \\
   abl. \emph{-re} `onto' \\
 \textbf{egyszerű} \emph{egy} `one' + \emph{-szerű} `-like'
 $\rightarrow$ `plain, simple, unadorned, humble (< 1945)' \\
-\textbf{együtt} \emph{egy} `one' + locative \emph{-ütt} $\rightarrow$
+\textbf{együtt} \emph{egy} `one' + locative \emph{-(ü)tt} $\rightarrow$
 `in the company of, together, with' \\
 \textbf{ejh} interj. `eh' \\
 \textbf{el} adv., conj. `afar, far away' \textbar\textbar{} \emph{el
@@ -452,7 +460,7 @@ pers. sg. ind. pres. indef. \\
 \textbf{elbeszél} \emph{el-} adv./conj. `afar, far away'
 + \emph{beszél} `to speak, to talk' $\rightarrow$ literary `to narrate' \\
 \textbf{eleget} \emph{elég} `enough' +
-acc. \emph{-et} \textbar\textbar{} adv. `quite, rather, fairly' \\
+acc. \emph{-(e)t} \textbar\textbar{} adv. `quite, rather, fairly' \\
 \textbf{eleitől} \emph{elei} `beginning, start' + ablat. \emph{-től} `without,
 from' \\
 \textbf{elejt} `to drop' + 3rd pers. sg. ind. pres. indef. \\
@@ -514,7 +522,8 @@ pers. sg. ind. pres. indef. \\
 vb. \emph{emlékezik} `to remember, to recall' +
 deverb. noun\hyp{}forming \emph{-és} $\rightarrow$ `recollection,
 remembrace, reminiscence' \\
-\textbf{engem} pron. \emph{én} `I' + acc. $\rightarrow$ `me' \\
+\textbf{engem} pron. \emph{én} `I' + 1st
+pers. sg. single\hyp{}poss. \emph{-(e)m} $\rightarrow$ `me' \\
 \textbf{enni} inf. of \emph{eszik} `to eat' \\
 \textbf{enyhe} \emph{enyh} `light, mild, tender, faint' + 3rd
 pers. sg. single\hyp{}poss. poss. \emph{-e} `of' \\
@@ -525,7 +534,7 @@ pers. sg. single\hyp{}poss. \emph{-em} $\rightarrow$ `mine' \\
 \textbf{erejébe} \emph{erő} `force, power, strength' + 3rd
 pers. sg. single\hyp{}poss. poss. \emph{-je} + illative \emph{-be}
 `into (the inside of)' \\
-\textbf{erre} pron. \emph{ez} `this, it' + subl. sg. \emph{-re} `onto,
+\textbf{erre} pron. \emph{ez} `this, it' + sublative sg. \emph{-re} `on[to],
 to' \\
 \textbf{esőt} vb. \emph{es}, inf. \emph{esik} `to fall' + pres. part. \emph{-ő} + acc. \emph{-t} \\
 \textbf{est} archaic `(in the) evening' \\
@@ -551,11 +560,11 @@ inf. \emph{enni} + 1st pers. sg. ind. pres. def. \emph{-em}
 pers. sg. ind. pres. indef. \\
 \textbf{égen} \emph{ég} `sky' + super. \emph{-en} `on' \\
 \textbf{égnek} vb. `to burn, to be lit' + 3rd pers. pl. ind. pres. indef. \\
-\textbf{égre} \emph{ég} `sky' + subl. sg. \emph{-re} `onto' \\
+\textbf{égre} \emph{ég} `sky' + sublative sg. \emph{-re} `on[to]' \\
 \textbf{égről} \emph{ég} `sky' + delat. \emph{-ől} `from, about, off' \\
 \textbf{éj} `night' \\
 \textbf{éjben} poetic \emph{éj} `night' + inessive \emph{-ben} `in' \\
-\textbf{éjjel} poetic \emph{éj} `night' + instr. \emph{-vel}
+\textbf{éjjel} poetic \emph{éj} `night' + instrumental \emph{-vel}
   `with' $\rightarrow$ \emph{éjjel} \\
 \textbf{éjjelt} \emph{éjjel} `(with the) night' + acc. \emph{-t} \\
 \textbf{éjszaka} \emph{éj} `night' + \emph{szaka} `period of'
@@ -565,7 +574,7 @@ pers. sg. ind. pres. indef. \\
 \textbf{él-e} vb. \emph{él} `to live' + 3rd
 pers. sg. ind. pres. indef. + polar interr. \emph{-e} \\
 \textbf{élet} `life' \\
-\textbf{életet} \emph{élet} `life' + acc. \emph{-et} \\
+\textbf{életet} \emph{élet} `life' + acc. \emph{-(e)t} \\
 \textbf{élénken} vb. \emph{él} `to live, exist' + rare
 adj.\hyp{}forming \emph{-énk} + super. \emph{-en} `on' $\rightarrow$
 `lively' \\
@@ -600,7 +609,7 @@ pers. sg. ind. pres. def. \\
 privative \emph{-etlen} \\
 \textbf{éhezem} vb. \emph{éhezik} `to starve, to yearn (fig.)' + 1st
 pers. sg. ind. pres. def. \\
-\textbf{éveket} \emph{év} `year' + pl. \emph{-ek} + acc. \emph{-et} \\
+\textbf{éveket} \emph{év} `year' + pl. \emph{-ek} + acc. \emph{-(e)t} \\
 %%
 \ \\
 \noindent \textbf{\large F} \\
@@ -615,14 +624,14 @@ comp. \emph{-abb} `more' \\
 pers. sg. ind. pres. indef. \\
 \textbf{falam} \emph{fal} `wall' + 1st pers. sg. poss. single\hyp{}poss. \emph{-am} \\
 \textbf{favágókat} \emph{fa} `tree' + \emph{vágó} `cutter' +
-pl. \emph{-k} + acc. \emph{-at} \\
+pl. \emph{-k} + acc. \emph{-(a)t} \\
 \textbf{fájdalom} vb. \emph{fáj} `to ache, to hurt' +
 noun\hyp{}forming \emph{-dalom} $\rightarrow$ `pain, grief, sorrow' \\
 \textbf{fájlalom} vb. \emph{fáj} `to hurt' + vb.-forming \emph{-lal}
 $\rightarrow$ literary, archaic `to regret' + 1st
 pers. sg. ind. pres. def. \\
-\textbf{fákra} \emph{fa} `tree' + pl. \emph{-k} + subl. \emph{-ra}
-`onto' $\rightarrow$ \emph{fákra} \\
+\textbf{fákra} \emph{fa} `tree' + pl. \emph{-k} + sublative \emph{-ra}
+`on[to]' $\rightarrow$ \emph{fákra} \\
 \textbf{fán} \emph{fa} `tree' + inness. \emph{-n} `in' \\
 \textbf{fáradt} vb. \emph{fárad} `to tire' + past. part. \emph{-t} \\
 \textbf{fáradtan} vb. \emph{fárad} `to tire' + past. part. \emph{-t} +
@@ -664,8 +673,8 @@ also \emph{föl-}) + vb. \emph{jön} `to come' + 3rd
 pers. sg. subj. indef. \\
 \textbf{felleg} literary `cloud' \\
 \textbf{fellegekkel} literary \emph{felleg} `cloud' + pl. \emph{-ek} +
-instr. \emph{-kel} \\
-\textbf{felnőttet} \emph{felnőt} `grown-up, adult' + acc. \emph{-et} \\
+instrumental \emph{-kel} \\
+\textbf{felnőttet} \emph{felnőt} `grown-up, adult' + acc. \emph{-(e)t} \\
 \textbf{fenyőmről} \emph{fenyő} `pine (tree)' + 1st pers. sg. single\hyp{}poss. \emph{-m} +
 delat. \emph{-ről} `off, from' \\
 \textbf{föllebeghess} \emph{fel-} `upwards' (see
@@ -691,7 +700,7 @@ $\rightarrow$ `bright' + adv.\hyp{}forming \emph{-ül} \\
 \textbf{fényességgel} \emph{fény} `light' + adj.\hyp{}forming \emph{-es}
     `with, having' $\rightarrow$ `bright' + abst. noun\hyp{}forming
   \emph{-ség} $\rightarrow$ `brightness' +
-  instr. \emph{-vel} `with' (\emph{-gel} after consonant
+  instrumental \emph{-vel} `with' (\emph{-gel} after consonant
   \emph{g}) $\rightarrow$ `with brightness' \\
 \textbf{fényben} \emph{fény} `light, glitter' + inessive \emph{-ben}
 `in' \\
@@ -709,7 +718,7 @@ acc. \emph{-t} \\
 pers. sg. ind. pres. indef. \textbar\textbar{} aux. vb. `to will' \\
 \textbf{fogad} vb. `to receive' + 3rd pers. sg. ind. pres. indef. \\
 \textbf{fogaskerekére} \emph{fogas} `tooth' + \emph{kerék} `wheel':
-`cogwheel' + 3rd pers. sg. single\hyp{}poss. poss. \emph{-e} + subl. \emph{-re}
+`cogwheel' + 3rd pers. sg. single\hyp{}poss. poss. \emph{-e} + sublative \emph{-re}
 `towards' \\
 \textbf{fogatlan} \emph{fog} `tooth' +
 privative adj.\hyp{}forming \emph{-atlan} `-less' \\
@@ -743,8 +752,8 @@ pers. sg. ind. pres. indef. \\
 \textbf{földek} \emph{föld} `earth, ground' + pl. \emph{-ek} \\
 \textbf{földön} \emph{föld} `earth, ground' +
 super. \emph{-ön} `on' \\
-\textbf{földre} \emph{föld} `earth, ground' + subl. \emph{-re}
-`onto' \\
+\textbf{földre} \emph{föld} `earth, ground' + sublative \emph{-re}
+`on[to]' \\
 \textbf{fölkereshetnéd} \emph{föl-} `upwards' + \emph{keres} `to
 seek': `to visit' + pot. `may, might' \emph{-het} + 2nd
 pers. sg. ind. pres. cond. \emph{-ned}, alt. \emph{felkeres} \\
@@ -759,7 +768,7 @@ vb. \emph{feslik} `to come unstitched', 3rd
 pers. sg. ind. pres. indef. \\
 \textbf{fölnéztem} \emph{föl-} `upwards' + vb.
   \emph{néz} `to look' + 1st pers. sg. past. def. \emph{-tem} \\
-\textbf{fölött} \emph{föl-} `up[wards]' +  locative \emph{-ött}:
+\textbf{fölött} \emph{föl-} `up[wards]' +  locative \emph{-(ö)tt}:
 `above', alt. \emph{elett} \\
 \textbf{fölöttem} \emph{fölött} `above' + 1st pers. sg. \emph{-m}
 $\rightarrow$ `above me' \\
@@ -774,8 +783,8 @@ pers. pl. ind. pres. indef. \emph{-nak} \\
 \textbf{fülelt} \emph{fül} `ear' + vb.-forming \emph{-el}: `to listen
 (intently)' + 3rd pers. ind. past indef. \emph{-t} \\
 \textbf{fülke} \emph{fül} `semi\hyp{}circular obj., shape' +
-dim. \emph{-ke} $\rightarrow$ `compartment' \\
-\textbf{füvek} \emph{fű} `grass' + pl. \emph{-ek} \\
+diminutive \emph{-ke} $\rightarrow$ `compartment' \\
+\textbf{füvek} \emph{fű} `grass' $\rightarrow$ \emph{füv-} + pl. \emph{-ek} \\
 %%
 \ \\
 \noindent \textbf{\large G} \\
@@ -814,7 +823,7 @@ pers. pl. informal imper. \emph{-jetek} \\
 \noindent \textbf{\large H} \\ \textbf{ha} conj. `if', `when, once'
 \\ \textbf{hadd} lex. of imper. \emph{hagyd} `let her (+ subj. vb.)'
 \\ \textbf{hajamra} \emph{haj} `hair (head, not facial)' + 1st
-pers. sg. single\hyp{}poss. \emph{-am} + subl. \emph{-ra} `on[to]'
+pers. sg. single\hyp{}poss. \emph{-am} + sublative \emph{-ra} `on[to]'
 \\ \textbf{hajnal} `dawn' \\ \textbf{hajnalban} `dawn' +
 inessive \emph{-ban} `in' \\ \textbf{hajam} \emph{haj} `hair (not
 beard)' + 1st pers. sg. single\hyp{}poss. \emph{-am}
@@ -827,7 +836,7 @@ pers. sg. cond. pres. indef. \emph{-na} \\ \textbf{halál}
 vb. \emph{hal} `to die' + archaic noun\hyp{}forming \emph{-ál}
 $\rightarrow$ `death' \\ \textbf{halálra} vb. \emph{hal} `to die' +
 archaic noun\hyp{}forming \emph{-ál} $\rightarrow$ `death' +
-subl. `on[to], for' \emph{-ra} $\rightarrow$ `to death'
+sublative `on[to], for' \emph{-ra} $\rightarrow$ `to death'
 \\ \textbf{halász} `fisherman'\\ \textbf{halk} adj. `muffled (of
 sound)', `quiet, inaudible (of movement)' \\ \textbf{hallak}
 vb. \emph{hall} `to hear' + 1st pers. sg. ind. pres. 2nd
@@ -876,15 +885,15 @@ vb. \emph{talál} `to come across, to find' $\rightarrow$ `to fine
 one's way home' \\ \textbf{hálóm} \emph{háló} `net' + 1st
 pers. sg. poss. single\hyp{}poss. \emph{-m} \\ \textbf{hálót}
 \emph{háló} `net' + acc. \emph{-t} \\ \textbf{hámot} \emph{hám}
-`harness' + acc. \emph{-ot} \\ \textbf{háromszoros} \emph{három}
+`harness' + acc. \emph{-(o)t} \\ \textbf{háromszoros} \emph{három}
 `three' + \emph{-szoros} `-fold' \\ \textbf{hát} `back (body)',
 'well...', `then, and, but' (questioning back), `surely'
-\\ \textbf{házat} \emph{ház} `house' + acc. \emph{-at}
+\\ \textbf{házat} \emph{ház} `house' + acc. \emph{-(a)t}
 \\ \textbf{háziúr} \emph{ház} `house' + adj.\hyp{}forming `of the'
 \emph{-i} + \emph{úr} `master, lord' \\ \textbf{házon} \emph{ház}
 `house' + super. \emph{-on} `on (that manner)' $\rightarrow$ `in the
 house'\\ \textbf{helyemet} \emph{hely} `place, space' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-em} `my' + acc. \emph{-et}
+pers. sg. single\hyp{}poss. poss. \emph{-em} `my' + acc. \emph{-(e)t}
 \\ \textbf{helyükön} \emph{hely} `place, space' + 3rd
 pers. pl. single\hyp{}poss. poss. \emph{-ük} `their' +
 super. \emph{-ön} `on' \\ \textbf{hever} vb. `to lie (down)' + 3rd
@@ -915,13 +924,13 @@ pers. pl. ind. past \\ \textbf{hogy} adv. interr. `how', conj. `that',
 `if'. \\ \textbf{hogy'} short. \emph{hogyan} `how' \\ \textbf{hogyha}
 coloq. conj. syn. \emph{ha} `if', `when, once, supposing'
 \\ \textbf{hold} `moon' \\ \textbf{holdat} \emph{hold} `moon' +
-acc. \emph{-at} \\ \textbf{holott} adv. archaic `where'
+acc. \emph{-(a)t} \\ \textbf{holott} adv. archaic `where'
 \textbar\textbar{} conj. literary `though, but, for, since'
 \\ \textbf{holt} `dead' \\ \textbf{holtan} \emph{holt} `dead' +
 adv.\hyp{}forming \emph{-an} \\ \textbf{homályként} \emph{homály}
 `blur' + essive formal \emph{-ként} `as' \\ \textbf{homlok} `forehead'
 \\ \textbf{homlokomra} \emph{homlok} `forehead' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-om} + subl. \emph{-ra}
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} + sublative \emph{-ra}
 `on[to]' \\ \textbf{homokon} \emph{homok} `sand' + super. \emph{-on}
 `on' \\ \textbf{hová} alt. \emph{hova} `where' \\ \textbf{hozták}
 vb. \emph{hoz} `to carry, to bring', `to set smth, smb into a state' +
@@ -971,7 +980,7 @@ pers. sg. single\hyp{}poss. poss. \emph{-e} \\
 pers. sg. ind. pres. indef. \\
 \textbf{ingyen} fig. archaic `in vain'; usually `free of charge' \\
 \textbf{iramlanak} \emph{ir} `movement' + rare
-instr. vb.-forming \emph{-amlik} (inf.) $\rightarrow$ `to rush, hurry'
+instrumental vb.-forming \emph{-amlik} (inf.) $\rightarrow$ `to rush, hurry'
 + 3rd pers. pl. ind. pres. indef. \emph{-anak} \\
 \textbf{is} doublet of \emph{és} `and',
 adv. `also' \textbar\textbar{} `even, up to, as much as, as long
@@ -997,7 +1006,7 @@ inf. \emph{járni} + 3rd pers. sg. ind. pres. indef. \\
 freq. \emph{-kel} \\
 \textbf{járni} inf. vb. \emph{jár}  `to move (location), to walk, to
 go' \\
-\textbf{játékot} \emph{játék} `game + acc. \emph{-ot} \\
+\textbf{játékot} \emph{játék} `game + acc. \emph{-(o)t} \\
 \textbf{játszom} vb. inf. \emph{játszik} `to play' + 1st
 pers. sg. ind. pres. \\
 \textbf{játszott} \emph{játék} `game' + vb.\hyp{}forming \emph{-szik}
@@ -1020,7 +1029,7 @@ indef. \\
 \ \\
 \noindent \textbf{\large K} \\
 \textbf{kabát} `coat' \\
-\textbf{kabátot} \emph{kabát} `coat' + acc. \emph{-ot} \\
+\textbf{kabátot} \emph{kabát} `coat' + acc. \emph{-(o)t} \\
 \textbf{kacagunk} vb. \emph{kacag} `to laugh (a lot)' + 1st
 pers. pl. ind. pres. indef. \emph{-unk} \\
 \textbf{kalapja} \emph{kalap} `hat' + 3rd
@@ -1050,8 +1059,8 @@ pers. sg. single\hyp{}poss. poss. \emph{-em} `my' \\
 \textbf{kell} aux. vb. `must, need to, have to + inf.' \\
 \textbf{kemény} adj. `hard, tough' \\
 \textbf{kenyerem} \emph{kenyér} `bread' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-em} `my' \\
-\textbf{kenyeret} \emph{kenyér} `bread' + acc. \emph{-et}
+pers. sg. poss. single\hyp{}poss. \emph{-(e)m} `my' \\
+\textbf{kenyeret} \emph{kenyér} `bread' + acc. \emph{-(e)t}
 $\rightarrow$ \emph{kenyeret} \\
 \textbf{kenyeréből} \emph{kenyér} `bread' + 3rd
 pers. single\hyp{}poss. poss. \emph{-é} + elative \emph{-ből} `from, out of' \\
@@ -1080,7 +1089,7 @@ pers. sg. ind. pres. indef. \\
 \textbf{kényes} adj. `delicate' \\
 \textbf{képed} \emph{kép} `picture' + 2nd
 pers. sg. single\hyp{}poss. poss. \emph{-ed} \\
-\textbf{képeket} \emph{kép} `picture' + pl. \emph{-ek} + acc. \emph{-et} \\
+\textbf{képeket} \emph{kép} `picture' + pl. \emph{-ek} + acc. \emph{-(e)t} \\
 \textbf{képzelhetsz} \emph{kép} `image' + vb.-forming \emph{-zel}:
 `to imagine' + pot. \emph{-het} + 2nd
 pers. sg. ind. pres. \emph{-sz} \\
@@ -1104,7 +1113,7 @@ pres. part. \textbar\textbar{} `suitor, requester' \\
 `state of' $\rightarrow$ `duality', implying division, doubt) and
 vb. \emph{eszik} `to fall' \\
 \textbf{kézen} \emph{kéz} `hand' + super. \emph{-en} `on' \\
-\textbf{ki} pron. rel. archaic `he who',
+\textbf{ki} archaic relative pron. `(s)he who',
 alt. \emph{aki} \textbar\textbar{} adv. `out[wardly]' \\
 \textbf{kiaggatom} \emph{ki-} `outwardly' + vb. \emph{aggat}
 `to hang smth [on smb]' + 1st pers. sg. ind. pres. def. \emph{-om} \\
@@ -1114,7 +1123,7 @@ inessive sg. \emph{-ben} `in' $\rightarrow$ `in who(m)' \\
 pers. sg. ind. past. \emph{-tem} \\
 \textbf{kikért} \emph{ki} + pl. \emph{-k} +
 causal\hyp{}final \emph{-ért} $\rightarrow$ `for whom (pl.)' \\
-\textbf{kinek} \emph{ki} pron. rel. archaic `he who' + dat. \emph{-nek} `to,
+\textbf{kinek} \emph{ki} archaic relative pron. `(s)he who' + dat. \emph{-nek} `to,
 for' $\rightarrow$ `to whom' \\
 \textbf{kinn} `outside' \\
 \textbf{kinőttek} vb. \emph{kinő} `to outgrow' + 3rd
@@ -1182,7 +1191,7 @@ vb.\hyp{}forming \emph{-ezik} $\rightarrow$ `to cry, to water (eyes)' \\
 \textbf{könyöklök} \emph{könyök} `elbow' + vb.-forming \emph{-öl}
 $\rightarrow$ `to rest on one's elbow' + 1st
 pers. sg. ind. pers. \emph{-ök} \\
-\textbf{könyvet} \emph{könyv} `book' + acc. \emph{-et}
+\textbf{könyvet} \emph{könyv} `book' + acc. \emph{-(e)t}
 (low\hyp{}vowel word) \\
 \textbf{körém} \emph{kör} `circle' + lative \emph{-é} `towards' + 1st pers. sg. \emph{-m} \\
 \textbf{körül} \emph{kör} `circle' + obsolete ablat. \emph{-l} `from'
@@ -1197,12 +1206,12 @@ noun\hyp{}forming \emph{-él} $\rightarrow$ `rope' + \emph{tánc}
 \textbf{közben} \emph{köz} `interval, community' + inessive \emph{-ben}
 `in' \\
 \textbf{közt} post. `between, amid' from \emph{között}: \emph{köz}
-  `interval' + locative \emph{-ött} \textbar\textbar{} \emph{köz}
+  `interval' + locative \emph{-(ö)tt} \textbar\textbar{} \emph{köz}
   `space between' + acc. \emph{-t} \\
 \textbf{között} post. `between, amid', \emph{köz} `interval' +
-locative \emph{-ött} \\
+locative \emph{-(ö)tt} \\
 \textbf{közt} post. `between, amid' from \emph{között}: \emph{köz}
-  `interval' + locative \emph{-ött} \\
+  `interval' + locative \emph{-(ö)tt} \\
 \textbf{köztük} \emph{közt} `between' + 3rd
 pers. sg. single\hyp{}poss. \emph{-e} + 3rd pers. pl. $\rightarrow$
 pron. `between them' \\
@@ -1232,8 +1241,8 @@ $\rightarrow$ `slowly' \\
 pers. inform. single\hyp{}poss. poss. \emph{-od} \\
 \textbf{lágy} adj. `soft, weak, gentle' \\
 \textbf{lámpa} `lamp' \\
-\textbf{lángra} \emph{láng} `flame, flare' + subl. \emph{-ra}
-`onto' \\
+\textbf{lángra} \emph{láng} `flame, flare' + sublative \emph{-ra}
+`on[to]' \\
 \textbf{lány} `girl' \\
 \textbf{lássam} vb. \emph{lát} `to see' + 1st
 pers. sg. subj. pres. indef. \\
@@ -1246,7 +1255,7 @@ $\rightarrow$ `to be visible, to appear' \\
 \textbf{láttam} vb. \emph{lát} `to see' + short base \emph{-t}, 1st
 pers. sg. past def. \emph{-tam} \\
 \textbf{lázad} vb. \emph{to rebel}, 3rd pers. sg. ind. pres. indef. \\
-\textbf{lázat} \emph{láz} `fever' + acc. \emph{-at} \\
+\textbf{lázat} \emph{láz} `fever' + acc. \emph{-(a)t} \\
 \textbf{le} comp. `down' \\
 \textbf{leány} literary \emph{lány} `girl' \\
 \textbf{lebeg} vb. \emph{lebeg} `to float (in the air)' + 3rd
@@ -1267,7 +1276,7 @@ noun\hyp{}forming \emph{-et} + 2nd pers. sg. single
 poss. \emph{-ed} `your' + illative \emph{-be}
 `into (the inside of)' \\
 \textbf{leheletével} vb. \emph{lehel} `exhale' +
-noun\hyp{}forming \emph{-et} + poss. \emph{-é} + instr. \emph{-vel} `with' \\
+noun\hyp{}forming \emph{-et} + poss. \emph{-é} + instrumental \emph{-vel} `with' \\
 \textbf{leheverünk} \emph{le-} completion, downward +
 vb. \emph{hever} vb. `to lie (down)' + 1st
 pers. pl. ind. pres. indef. \emph{-ünk} \\
@@ -1284,9 +1293,9 @@ pers. sg. single\hyp{}poss. poss. \emph{-e} \\
   pers. sg. single\hyp{}poss. poss. \emph{-ed}
   $\rightarrow$ \emph{lelked} `your soul' \\
 \textbf{lelkedet} \emph{lélek} `soul' + 2nd
-  pers. sg. single\hyp{}poss. poss. \emph{-ed} $\rightarrow$ \emph{lelked} + acc. \emph{-et} \\
+  pers. sg. single\hyp{}poss. poss. \emph{-ed} $\rightarrow$ \emph{lelked} + acc. \emph{-(e)t} \\
 \textbf{lelkek} \emph{lélek} `soul' + pl. \emph{-ek} $\rightarrow$ \emph{lelkek} \\
-poss. \emph{-ed} $\rightarrow$ \emph{lelked} + acc. \emph{-et} \\
+poss. \emph{-ed} $\rightarrow$ \emph{lelked} + acc. \emph{-(e)t} \\
 \textbf{lelkem} \emph{lélek} `soul' + 1st pers. sg. single\hyp{}poss. \emph{-em} \\
 \textbf{lelkiismeret} archaic dial. \emph{lelki} `his, her soul'
 (alt. \emph{lelke}) + archaic dial. \emph{ismereti} `his, her, its
@@ -1295,7 +1304,7 @@ conscience' \\
 \textbf{lelt} vb. \emph{lel} `to find' + 3rd pers. sg. ind. past indef. \\
 \textbf{leltár} `inventory' \\
 \textbf{leltáromat} \emph{leltár} `inventory' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-om} + acc. \emph{-at} \\
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} + acc. \emph{-(a)t} \\
 \textbf{lengedező} vb. \emph{leng} `to swing, sway' +
 freq. vb.\hyp{}forming \emph{-edezik} (unrounded front\hyp{}vowel) +
 pres. part. \emph{-ő} $\rightarrow$ `swinging, swaying' \\
@@ -1345,7 +1354,7 @@ part. \emph{-ett} \\
 fall (in love)' + 3rd pers. sb. ind. past indef. \textbar\textbar{} past
 part. \\
 \textbf{locska} adj. `blethering' \\
-\textbf{lombok} \emph{lomb} `leaf' + pl. \emph{-ok} \\
+\textbf{lombok} \emph{lomb} `leaf' + pl. \emph{-(o)k} \\
 \textbf{lombosodnak} \emph{lomb} `foliage, leaves' + \emph{-os}
 adj.\hyp{}forming + vb.-forming \emph{-odik} `to become smth' (here, `foliage') + 3rd
 pers. ind. pres. indef. $\rightarrow$ `they start to become leaves' \\
@@ -1364,9 +1373,9 @@ $\rightarrow$ `stolen' \\
   poss. \emph{-d} + inessive \emph{-ban} `in' \\
 \textbf{magadnak} \emph{maga} `oneself' + 2nd pers. sg. single
   poss. \emph{-d} + dat. \emph{-nak} \\
-\textbf{magadra} \emph{maga} `oneself, itself' + subl. \emph{-ra}
-`onto' \\
-\textbf{magamat} \emph{magam} `myself' + acc. \emph{-at} \\
+\textbf{magadra} \emph{maga} `oneself, itself' + sublative \emph{-ra}
+`on[to]' \\
+\textbf{magamat} \emph{magam} `myself' + acc. \emph{-(a)t} \\
 \textbf{magamba} \emph{maga} `oneself' + 1st pers. sg. \emph{-m} +
 illative \emph{-ba} `into (the inside of)' \\
 \textbf{magamban} \emph{maga} `oneself' + 1st pers. sg. \emph{-m} +
@@ -1375,8 +1384,8 @@ inessive \emph{-ban} `in' \\
 \textbf{magányos} adv., adj. \emph{magán} `separate[ly]' +
 adj.\hyp{}forming \emph{-os} $\rightarrow$ `lonely (psych.)' \\
 \textbf{magának} pron. refl. 3rd pers. `himself' \\
-\textbf{magokat} \emph{mag} `seed' + pl. \emph{-ok} +
-acc. \emph{-at} \\
+\textbf{magokat} \emph{mag} `seed' + pl. \emph{-(o)k} +
+acc. \emph{-(a)t} \\
 \textbf{maguknak} \emph{mag(a)} `oneself' + 3rd pers. pl. \emph{-uk} +
 dat. \emph{-nak} \\
 \textbf{magyarázat} vb. \emph{magyaráz} `to explain' +
@@ -1390,9 +1399,9 @@ being)' + 3rd pers. sg. ind. pres. indef. \\
 \textbf{maradnál} vb. \emph{marad} `to stay, remain (also state of
 being)' + 2nd pers. sg. cond. pres. indef. \\
 \textbf{Marosra} prop. noun. \emph{Maros}, a Hungarian and Romanian
-river + subl. \emph{-ra} `onto' \\
+river + sublative \emph{-ra} `on[to]' \\
 \textbf{martjára} literary \emph{mart} `embankment' + 3rd
-pers. sg. poss. single\hyp{}poss. \emph{-ja} + subl. \emph{-ra}
+pers. sg. poss. single\hyp{}poss. \emph{-ja} + sublative \emph{-ra}
 `on[to]' \\
 \textbf{már} adv. `already, yet', `anymore, no longer (in the
 negative)' \\
@@ -1455,7 +1464,7 @@ pers. sg. ind. pres. indef. \\
 \textbf{meleg} adj. `warm, hot, heartfelt, cordial' \\
 \textbf{melled} \emph{mell} `breast' + 2nd pers. sg. single
 poss. \emph{-ed} \\
-\textbf{mellett} \emph{mell} `breast' + locative \emph{-ett}
+\textbf{mellett} \emph{mell} `breast' + locative \emph{-(e)tt}
 $\rightarrow$ `next to' \\
 \textbf{mellé} post. `next to' (movement implied, compare
 with locative \emph{mellett}) \\
@@ -1499,8 +1508,8 @@ time)' \textbar\textbar{} `until' \\
 \textbf{minden} pron. det. `every' \\
 \textbf{mindenség} pron. det. \emph{minden} `every' \emph{-ség}
 `state of' $\rightarrow$ `universe, world' \\
-\textbf{mindenre} pron. det. \emph{minden} `every' + subl. \emph{-re}
-`onto' \\
+\textbf{mindenre} pron. det. \emph{minden} `every' + sublative \emph{-re}
+`on[to]' \\
 \textbf{mindenfélét} pron. det. \emph{minden} `every' + \emph{-féle}
 `kind, type' + acc. \emph{-t} $\rightarrow$ `all kinds of things' \\
 \textbf{mindent} pron. det. \emph{minden} `every' + acc. \emph{-t}
@@ -1514,7 +1523,7 @@ $\rightarrow$ `everything' \\
 `than' \\
 \textbf{mintha} \emph{mint} `like, as' + \emph{ha} `if' \\
 \textbf{mit} interj. \emph{mi} `what' + acc. \emph{-t} \\
-\textbf{mivel} \emph{mi} `what' + instr. \emph{-vel}
+\textbf{mivel} \emph{mi} `what' + instrumental \emph{-vel}
 `with' \textbar\textbar{} conj. `as (because)' \\
 \textbf{mondanám} vb. \emph{mond} `to say, tell' + 1st
 pers. sg. cond. pres. def. \\
@@ -1532,7 +1541,7 @@ poss. \emph{-a} \\
 pers. sg. ind. pres. def. \emph{-od} \\
 \textbf{mozdulnak} vb. \emph{mozdul} `to move, budge' + 3rd
 pers. pl. ind. pres. indef. \\
-\textbf{mögött} \emph{mög} `space behind smth' +  locative \emph{-ött}
+\textbf{mögött} \emph{mög} `space behind smth' +  locative \emph{-(ö)tt}
 $\rightarrow$ `behind' \\
 \textbf{mult} \emph{múlt} rare, past part. `past',
 inf. \emph{múlik} \\
@@ -1540,7 +1549,7 @@ inf. \emph{múlik} \\
 elative \emph{-ból} `from, out of' \\
 \textbf{munkások} \emph{munka} `work' + noun\hyp{} and
 adj.\hyp{}forming \emph{-s} $\rightarrow$ \emph{munkás} `labourer,
-worker' + pl. \emph{-ok} \\
+worker' + pl. \emph{-(o)k} \\
 \textbf{munkátlanul} \emph{munka} `work' + privative
 adj.\hyp{}forming \emph{-tlan} `-less' $\rightarrow$ `idle,
 unemployed' + adv.\hyp{}forming \emph{-ul} \\
@@ -1556,16 +1565,16 @@ poetic adj. `musical' \textbar\textbar{} `musician' \\
 \textbf{nagyon} adj. \emph{nagy} `great' + adv.\hyp{}forming \emph{-on}
     $\rightarrow$ `very (to a high degree)' \\
 \textbf{nap} \emph{nap} `sun, day' \\
-\textbf{nappal} \emph{nap} `day' + instr. \emph{-val} `with'
+\textbf{nappal} \emph{nap} `day' + instrumental \emph{-val} `with'
 $\rightarrow$ \emph{nappal} \\
-\textbf{nappalok} \emph{nap} `day' + instr. \emph{-val}
-  `with' $\rightarrow$ \emph{nappal} + pl. \emph{-ok} \\
+\textbf{nappalok} \emph{nap} `day' + instrumental \emph{-val}
+  `with' $\rightarrow$ \emph{nappal} + pl. \emph{-(o)k} \\
 \textbf{napszámosokhoz} \emph{napszámos} `day labourer' +
-pl. \emph{-ok} + allative `\emph{-hoz} `towards' \\
+pl. \emph{-(o)k} + allative `\emph{-hoz} `towards' \\
 \textbf{napszülte} \emph{nap} `sun/day' + vb. \emph{szül} `to give
 birth, bear' + 3rd pers. sg. ind. past def. \emph{-te} \\
 \textbf{napvilágra} \emph{nap} `sun/day' + \emph{világ}
-  `world' + subl. \emph{-ra} `onto' \\
+  `world' + sublative \emph{-ra} `on[to]' \\
 \textbf{nálad} pron. \emph{nála} `at his place/house, on him' + 2nd
 pers. sg. $\rightarrow$ `at your place' \\
 \textbf{ne} \emph{nem} becomes \emph{ne} in imperative, subjunctive \\
@@ -1573,7 +1582,7 @@ pers. sg. $\rightarrow$ `at your place' \\
 \textbf{neked} 2nd pers. sg. of \emph{neki} `to/for him'
 $\rightarrow$ `to/for you' \\
 \textbf{neveddel} \emph{név} `name' + 2nd
-pers. poss. single\hyp{}poss. \emph{-ed} + instr. \emph{-del}
+pers. poss. single\hyp{}poss. \emph{-ed} + instrumental \emph{-del}
 `with' \\
 \textbf{nevetni} vb. \emph{nevet} `to laugh', inf. \emph{nevetni} \\
 \textbf{néha} adv. `sometimes' \\
@@ -1618,7 +1627,7 @@ indef \textbar\textbar{} past part. \emph{-ott} \\
 \textbf{nyomja} vb. \emph{nyom} `to weigh' + 3rd
 pers. sg. ind. pres. def. \emph{-ja} \\
 \textbf{nyugalmat} \emph{nyugalom} `serenity, peacefulness' +
-acc. \emph{-at} \\
+acc. \emph{-(a)t} \\
 \textbf{nyugalom} `serenity, peacefulness' \\
 \textbf{nyugalomban} `serenity, peacefulness' + inessive \emph{-ban}
 `in' \\
@@ -1630,7 +1639,7 @@ pres. part \emph{-ő} \\
 %%
 \ \\
 \noindent \textbf{\large O} \\
-\textbf{odáat} \emph{odá} `there (to that place)' + acc. \emph{-at} \\
+\textbf{odáat} \emph{odá} `there (to that place)' + acc. \emph{-(a)t} \\
 \textbf{odahallik} (adv.) \emph{oda-} `there' +
 archaic vb. \emph{hallik} syn. \emph{hallatszik} `to be able to be
 heard, to sound, to be audible' \\
@@ -1683,8 +1692,8 @@ pers. pron. \emph{ön} (3rd pers. sg.) $\rightarrow$ `one's own' \\
 \textbf{öntudat} `self-awareness' \\
 \textbf{öreg} adj. `old' \\
 \textbf{örök} adj. `perpetual, eternal' \\
-\textbf{örökre} `perpetual, eternal' + subl. \emph{-re} `onto' \\
-\textbf{örömöt} \emph{öröm} `joy, pleasure' + acc. \emph{-öt} \\
+\textbf{örökre} `perpetual, eternal' + sublative \emph{-re} `on[to]' \\
+\textbf{örömöt} \emph{öröm} `joy, pleasure' + acc. \emph{-(ö)t} \\
 \textbf{örül} vb. `to rejoice' \\
 \textbf{örülj} vb. \emph{örül} `to rejoice' + 2nd
 pers. sg. subj. indef. \emph{-j} \\
@@ -1702,7 +1711,7 @@ break' + 3rd pers. pl. ind. past def. \\
 \ \\
 \noindent \textbf{\large Ő} \\
 \textbf{ők} pron. `they' \\
-\textbf{őket} pron. \emph{ők} `they' + acc. \emph{-et} $\rightarrow$
+\textbf{őket} pron. \emph{ők} `they' + acc. \emph{-(e)t} $\rightarrow$
 pron. `them' \\
 \textbf{öreg} `old' \\
 \textbf{őrizlek} vb. \emph{őriz} `to guard, keep safe' + 1st pers. sg. ind. pres. 2nd obj. \\
@@ -1719,12 +1728,12 @@ $\rightarrow$ `automnal, of autumn' \\
 \noindent \textbf{\large P} \\
 \textbf{papja} \emph{pap} `priest' + 3rd
 pers. sg. sing. single\hyp{}poss. \emph{-ja} \\
-\textbf{papot} \emph{pap} `priest' + acc. \emph{-ot} \\
+\textbf{papot} \emph{pap} `priest' + acc. \emph{-(o)t} \\
 \textbf{paprikák} \emph{paprika} `pepper (powder and vegetable)' +
 pl \emph{-k} \\
 \textbf{paraszt} sg. `peasant'\\
 \textbf{partjára} \emph{part} `bank, shore, coast' + 3rd
-pers. sg. poss. single\hyp{}poss. \emph{-ja} + subl. \emph{-ra}
+pers. sg. poss. single\hyp{}poss. \emph{-ja} + sublative \emph{-ra}
 `on[to]' \\
 \textbf{partszegélyein} \emph{part} `shore, bank' + \emph{szegély}
 `border, margin' + poss. pl. \emph{-(e)i} + inessive \emph{-n} `on' \\
@@ -1743,7 +1752,7 @@ pers. sg. inform. ind. pres. indef. \\
 \textbf{pislog} vb. `to blink' \\
 \textbf{poros} \emph{por} `dust' + adj.\hyp{}forming \emph{-os}
 $\rightarrow$ `dusty' \\
-\textbf{porra} \emph{por} `dust' + subl. \emph{-ra} `onto' \\
+\textbf{porra} \emph{por} `dust' + sublative \emph{-ra} `on[to]' \\
 \textbf{porszem} \emph{por} `dust' + \emph{szem} `eye, speck' \\
 \textbf{pólusa} \emph{pólus} `pole' + 3rd pers. sg. single
 poss. \emph{-a} (`his pole, pole of smth') \\
@@ -1760,7 +1769,7 @@ inessive \emph{-ban} `in' \\
 \textbf{rabul} \emph{rab} `captive' + essive
   \emph{-ul} `as a, with the intention of' \\
 \textbf{ragyog} vb. `to glitter, to shine, to glisten, to sparkle' \\
-\textbf{raját} \emph{raj} `swarm' + acc. \emph{-át} \\
+\textbf{raját} \emph{raj} `swarm' + acc. \emph{-(á)t} \\
 \textbf{rajta} pron. `on it' \\
 \textbf{rak} vb. `to put, set' + 3rd pers. sg. ind. pres. indef.\\
 \textbf{raksz} vb. \emph{rak} `to set up, to build', 2rd
@@ -1771,7 +1780,7 @@ pers. sg. ind. pres. indef. \emph{-sz} \\
   \emph{-ul} `as a, with the intention of' \\
 \textbf{ráér} vb. `to have (the) time' + 3rd
 pers. sg. ind. pres. indef. \\
-\textbf{rácsok} \emph{rács} `grid, grille' + pl. \emph{-ok} \\
+\textbf{rácsok} \emph{rács} `grid, grille' + pl. \emph{-(o)k} \\
 \textbf{rám} pron. \emph{rá} `upon, on, unto him' + 1st
 pers. sg. `on me' \\
 \textbf{ránk} pron. \emph{rá} `upon, on, unto him' + 1st
@@ -1811,10 +1820,11 @@ adv.\hyp{}forming \emph{-an} \emph{-an} \\
 (boat), to rock (cradle)' + freq.\hyp{}reflex. \emph{-ózik}
 $\rightarrow$ inf. \emph{ringatózik} +
 1st pers. sg. ind. pres. indef. \emph{-ózom} \\
-\textbf{rokonok} \emph{rokon} `relative' + pl. \emph{-ok} \\
+\textbf{rokonok} \emph{rokon} `relative' + pl. \emph{-(o)k} \\
 \textbf{romlás} `decay, deterioration, fade' \\
 \textbf{rossz} adj. `bad' \\
-\textbf{rólad} pron. \emph{róla} `about, off her' + 2nd pers. sg. \\
+\textbf{rólad} pron. \emph{róla} `of/about him/her, off/from him/her' + 2nd
+pers. sg. \\
 \textbf{rózsatő} `rose bush' \\
 \textbf{röffent} \emph{röffen} `to grunt once (of a pig)' \\
 \textbf{röppen} vb. `to make a short fly (bird)' \\
@@ -1824,7 +1834,7 @@ $\rightarrow$ inf. \emph{ringatózik} +
 \textbf{s} poetic abbrv. \emph{es} `and' (does not count as a
 syllable) \\
 \textbf{sabadságot} \emph{szabad} `free' + \emph{-ság} (state of
-being): `freedom' + acc. \emph{-at} \\
+being): `freedom' + acc. \emph{-(o)t} \\
 \textbf{saját} pron. `own' \\
 \textbf{sárga} `yellow' \\
 \textbf{se} alt. \emph{sem}, \emph{sem ..., sem ...}  `neither
@@ -1847,7 +1857,7 @@ pers. sg. ind. past. def. \emph{-am} \\
 (inanimate)' + result of accomplished action \emph{-va} \\
 \textbf{sincs} contraction of \emph{sem} (`not either')
 and \emph{nincs} (`there is not') $\rightarrow$ defective vb. `there
-is no ... either, he is not ... either, not have ... either' (3rd
+is no ... either, (s)he is not ... either, not have ... either' (3rd
 pers. sg. ind. pres. only) \\
 \textbf{siránkozz} vb. \emph{sír} vb. \emph{sír} `to cry, weep, to whine' + imperative \\
 \textbf{sírni} vb. \emph{sír} `to cry, weep' + inf. \emph{-ni} \\
@@ -1855,13 +1865,13 @@ pers. sg. ind. pres. only) \\
 indef. \\
 \textbf{soha} adv. `never' \\
 \textbf{sok} adj. `much, many, a lot' \\
-\textbf{sokat} \emph{sok} `many' + acc. \emph{-at} \\
+\textbf{sokat} \emph{sok} `many' + acc. \emph{-(a)t} \\
 \textbf{sokba} \emph{sok} `much, many, a lot' + illative \emph{-ba}
 `into' \\
 \textbf{sors} `fate' \\
 \textbf{sorhoz} \emph{sors} `fate' + allative `towards' \emph{-hoz} \\
 \textbf{sorsom} \emph{sors} `fate' + 1st
-pers. sg. single\hyp{}poss. poss. \emph{-om} \\
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} \\
 \textbf{sovány} `slim, thin', fig. `poor' \\
 \textbf{sóvárogtam} vb. \emph{sóvárog} `to crave, yearn, long' + 1st
 pers. sg. ind. past indef. \\
@@ -1888,7 +1898,7 @@ pers. sg. ind. pres. indef. \emph{-sz} \\
 \textbf{szalló} vb. \emph{száll} `to fly' + pres. part. \emph{-ó} \\
 \textbf{szavam} \emph{szó} `voice', `word' + 1st
 pers. sg. single\hyp{}poss. \emph{-am} \\
-\textbf{szavára} \emph{szó} `voice', `word' + 3rd pers. sg. single\hyp{}poss. \emph{-a} $\rightarrow$ \emph{szava} + subl. \emph{-ra} `by, on[to]'
+\textbf{szavára} \emph{szó} `voice', `word' + 3rd pers. sg. single\hyp{}poss. \emph{-a} $\rightarrow$ \emph{szava} + sublative \emph{-ra} `by, on[to]'
 $\rightarrow$ \emph{szavára} \\
 \textbf{szád} \emph{száj} `mouth' + 2nd
 pers. sg. single\hyp{}poss. poss. \\
@@ -1963,7 +1973,7 @@ pers. sg. inform. ind. pres. indef. \\
 \textbf{szeretni} inf. vb. \emph{szeret} `to love' \\
 \textbf{szeretnivalómmal} vb. inf. \emph{szeretni} + \emph{-való} `fit
 to be, deserving of being' + 1st
-pers. sg. poss. single\hyp{}poss. \emph{-m} `my' + instr. \emph{-mal} `with' \\
+pers. sg. poss. single\hyp{}poss. \emph{-m} `my' + instrumental \emph{-mal} `with' \\
 \textbf{szerettem} vb. \emph{szeret} `to love' + 1st
 pers. sg. ind. past \\
 \textbf{szeretett} vb. \emph{szeret} `to love' + 3rd
@@ -1977,7 +1987,7 @@ adj.\hyp{}forming \emph{-szerű} `-like' + abst. noun\hyp{}forming
 \textbf{széken} \emph{szék} `chair' + super. \emph{-en} `on' \\
 \textbf{szél} `wind' \\
 \textbf{széles} adj. `wide' \\
-\textbf{szénre} \emph{szén} `coal' + subl. \emph{-re} `onto' \\
+\textbf{szénre} \emph{szén} `coal' + sublative \emph{-re} `on[to]' \\
 \textbf{szépen} adj. \emph{szép} `beautiful' \\
 \textbf{széthull} vb. `to fall apart', 3rd
 pers. sg. ind. pres. indef. \\
@@ -2016,8 +2026,8 @@ adv.\hyp{}forming \emph{-en} $\rightarrow$ `heartily, gladly' \\
 pers. sg. single\hyp{}poss. \emph{-e} `his' +
 inessive `in' \emph{-ben} \\
 \textbf{szívére} \emph{szív} `heart' + 3rd
-pers. sg. single\hyp{}poss. \emph{-e} `his' + subl. \emph{-re} `onto' \\
-\textbf{szívvel} \emph{szív} `heart' + instr. \emph{-vel}
+pers. sg. single\hyp{}poss. \emph{-e} `his' + sublative \emph{-re} `on[to]' \\
+\textbf{szívvel} \emph{szív} `heart' + instrumental \emph{-vel}
   `with' \\
 \textbf{szomszédunkba} \emph{szomszéd} `neighbour' + 1st
 pers. pl. single\hyp{}poss. \emph{-unk} + illative \emph{-ba} `into' \\
@@ -2036,7 +2046,7 @@ pers. sg. single\hyp{}poss. \emph{-e} \\
 \textbf{szunyókálva} (\emph{el-} `away' +)
 vb. \emph{szunyókál} `to take a nap, to doze off' +
 adv.\hyp{}part. \emph{-va} \\
-\textbf{szuronyát} \emph{szurony} `bayonet' + acc. \emph{-át} \\
+\textbf{szuronyát} \emph{szurony} `bayonet' + acc. \emph{-(á)t} \\
 \textbf{születtem} vb. inf. \emph{születik} `to be born' + 1st
 pers. sg. ind. past. indef. \emph{-tem} \\
 \textbf{szürke} adj. `grey' \\
@@ -2068,13 +2078,13 @@ pers. sg. ind. pres. 2nd pers.\hyp{}obj. \emph{-alak} \\
 obj.), to preserve, to maintain, to nurse, to keep (a rule), ' + 2nd
 pers. sg. inform. ind. pres. indef. \\
 \textbf{tavasz} `spring' \\
-\textbf{tájra} \emph{táj} `landscape, region' + subl. \emph{-ra}
+\textbf{tájra} \emph{táj} `landscape, region' + sublative \emph{-ra}
 `on[to]' \\
 \textbf{tán} adv. `maybe, perhaps' \\
 \textbf{tánca} \emph{tánc} `dance' + 3rd
 pers. sg./pl. poss. single\hyp{}poss. \emph{-a} \\
 \textbf{tárgyat} \emph{tárgy} `object, thing, subject' +
-acc. \emph{-at} \\
+acc. \emph{-(a)t} \\
 \textbf{távozzon} vb. \emph{távozik} `to leave (formal), to go away' + 3rd
 pers. (or 2nd pers. formal) sg. subj. indef. \\
 \textbf{te} inform. sg. `you' \\
@@ -2087,7 +2097,7 @@ pers. sg. ind. past \\
   `track' + \emph{udvar} `courtyard' + super. \emph{-on} `on' \\
 \textbf{tehervonatok} \emph{teher} `freight' + vb. \emph{von} `to
 pull, draw' + noun\hyp{}forming \emph{-at} $\rightarrow$ `freight train' +
-pl. \emph{-ok} \\
+pl. \emph{-(o)k} \\
 \textbf{települ} vb. `to settle (somewhere)' + 3rd
 pers. sg. pres. ind. indef. \\
 \textbf{teljen} vb. inf. \emph{tellik} `to fill, get filled' + 3rd
@@ -2098,8 +2108,8 @@ pers. subj. indef. \\
 \textbf{tengerfenékről} \emph{tenger} `sea' + \emph{fenék} `bottom' +
 delat. \emph{-ől} `from, about, off' \\
 \textbf{tenyerekkel} \emph{tenyér} `hand' + pl. \emph{-ek} +
-instr. \emph{-kel} `with' \\
-\textbf{tenyérrel} \emph{tenyér} `hand' + instr. \emph{-rel} `with' \\
+instrumental \emph{-kel} `with' \\
+\textbf{tenyérrel} \emph{tenyér} `hand' + instrumental \emph{-rel} `with' \\
 \textbf{terád} pron. sg. \emph{te} `you' (here emph.) +
 pron. \emph{rá} + 2nd pers. sg. `on, of you' \\
 \textbf{terheim} \emph{teher} `freight, burden' + 1st
@@ -2114,7 +2124,8 @@ fruitful' \\
 super. \emph{-en} `on' \\
 \textbf{tettél} vb. \emph{tesz} `to place, to put, to do, to make' + 2nd
 pers. sg. inform. ind. past indef. \\
-\textbf{téged} pron. \emph{te} `you (sg.)' + acc. \\
+\textbf{téged} pron. \emph{te} `you (sg.)' + 2nd
+pers. sg. poss. single\hyp{}poss. \emph{-(e)d} $\rightarrow$ `you'. \\
 \textbf{tégedet} folksy syn. \emph{téged} \\
 \textbf{tépem} vb. \emph{tép} `to tear, rend' + 1st
 pers. sg. ind. pres. def. \emph{-em} \\
@@ -2132,7 +2143,7 @@ pers. sg. inform. ind. pres. \\
 comp. \emph{-bb} + deadj. adv.\hyp{}forming \emph{-an} $\rightarrow$
 `more clearly, cleanly' \\
 \textbf{titeket} pers. pron. \emph{ti} 2nd pers. pl. `you (pl.)' +
-acc. \emph{-et} \\
+acc. \emph{-(e)t} \\
 \textbf{toboz} `pinecone' \\
 \textbf{tolatnak} vb. \emph{tol} `to reverse, back up' +
 caus. \emph{-at} `to make smth, smb do smth' + 3rd
@@ -2164,10 +2175,10 @@ allative \emph{-hez} `towards' $\rightarrow$ \emph{tövéhez} \\
 \textbf{tőletek} pron. \emph{tőle} `from him, of him' + 2nd
 pers. pl. $\rightarrow$ `from you (pl.)' \\
 \textbf{tőkét} \emph{tő} \emph{tö} `base of the stem of a plant, stump'
-+ dim. \emph{-ke} + acc. \emph{-t} $\rightarrow$\
++ dim. \emph{-ke} + acc. \emph{-t} $\rightarrow$
 `stump' \textbar\textbar{} `capital (economy), funds, stock` \\
 \textbf{tövis} `thorn' \\
-\textbf{tréfát} \emph{tréfá} `joke' + acc. \emph{-at} \\
+\textbf{tréfát} \emph{tréfá} `joke' + acc. \emph{-(a)t} \\
 \textbf{tudja} vb. \emph{tud} `to know, to be able' + 3rd
 pers. sg. ind. pres. def. \emph{-ja} \\
 \textbf{tudjak} vb. \emph{tud} `to know, to be able' + 1st
@@ -2178,7 +2189,7 @@ inf.' + 1st pers. sg. ind. pres. indef. \emph{-ok} \\
 pers. sg. ind. past \\
 \textbf{túl} adv. `beyond' \\
 \textbf{túlsokat} adv. \emph{túl} `beyond' + adj.\hyp{}forming \emph{-só}
-$\rightarrow$ `opposite, far, other side' + pl. \emph{-k} + acc. \emph{-at} \\
+$\rightarrow$ `opposite, far, other side' + pl. \emph{-k} + acc. \emph{-(a)t} \\
 \textbf{tünődik} \emph{tűnődik} vb. `to ponder, wonder' \\
 \textbf{tűntetek} vb. inf. \emph{tűnik} `to disappear' + 2nd
 pers. pl. inform. ind. past indef. \\
@@ -2193,9 +2204,9 @@ $\rightarrow$ `to bounce, leap (repeatedly)' \\
 \textbf{urak} \emph{úr} `master, lord' + pl. \emph{-ak} \\
 \textbf{ujságot} \emph{új} `new' + noun\hyp{}forming \emph{-ság}
 (state of being)
-$rightarrow$ `newspaper , news, novelty (rare)' + acc. \emph{-ot} \\
+$rightarrow$ `newspaper , news, novelty (rare)' + acc. \emph{-(o)t} \\
 \textbf{űr} `space (astronomy)', `emptiness' \\
-\textbf{űrok} `space (astronomy)', `emptiness' + pl. \emph{-ok} \\
+\textbf{űrok} `space (astronomy)', `emptiness' + pl. \emph{-(o)k} \\
 %%
 \ \\
 \noindent \textbf{\large Ú} \\
@@ -2227,7 +2238,7 @@ pers. pl. ind. pres. indef. \emph{-nek} \\
 %%
 \ \\
 \noindent \textbf{\large V} \\
-\textbf{vagónokon} \emph{vagón} `wagon' + pl. \emph{-ok} +
+\textbf{vagónokon} \emph{vagón} `wagon' + pl. \emph{-(o)k} +
 super. \emph{-on} `on' \\
 \textbf{vagy} vb. \emph{van} `to be' + 2nd
 pers. sg. ind. pres. indef. \\
@@ -2235,7 +2246,7 @@ pers. sg. ind. pres. indef. \\
 pers. sg. ind. pres. indef. \\
 \textbf{valahol} pron. \emph{vala-} `some-' + interr. adv. \emph{hol} `where?' $\rightarrow$ `somewhere' \\
 \textbf{valaki} pron. \emph{vala-} `some-' +
-pron. rel. archaic \emph{ki} `who (the person(s) that)' $\rightarrow$
+archaic relative pron. \emph{ki} `who (the person(s) that)' $\rightarrow$
 `somebody, someone' \\
 \textbf{valamelyik} pron. \emph{vala-} `some-' +
     interj. \emph{myelik} `which, what' $\rightarrow$ `one, any of' \\
@@ -2248,9 +2259,9 @@ speak of' + 1st pers. sg. pot. ind. pres. def. \\
 \textbf{vannak} vb. \emph{van} `to be'+ 3rd
 pers. pl. ind. pres. indef. \\
 \textbf{vas} `iron' \\
-\textbf{vasat} \emph{vas} `iron' + acc. \emph{-at} \\
+\textbf{vasat} \emph{vas} `iron' + acc. \emph{-(a)t} \\
 \textbf{vaságyamra} \emph{vas} `iron' + \emph{ágy} `bed' + 1st
-pers. sg. single\hyp{}poss. \emph{-am} + subl. \emph{-ra} `on[to]' \\
+pers. sg. single\hyp{}poss. \emph{-am} + sublative \emph{-ra} `on[to]' \\
 \textbf{vasútnál} \emph{vas} `iron' + \emph{ut} `way, road'+
 adess. \emph{-nál} `at, by' \\
 \textbf{vasszilánk} \emph{vas} `iron' + \emph{szilánk} `shard' \\
@@ -2273,8 +2284,9 @@ pers. sg. $\rightarrow$ `with you' \\
 \textbf{velem} pron. \emph{vele} `with him' + 1st
 pers. sg. $\rightarrow$ `with me' \\
 \textbf{veretni} inf. vb. `to hammer', alt. \emph{veretés} \\
-\textbf{versemet} \emph{vers} `verse, poem' + 1st pers. sg. single\hyp{}poss. \emph{-em} + acc. \emph{-et} \\
-\textbf{verset} \emph{vers} `verse, poem' + acc. \emph{-et} \\
+\textbf{versemet} \emph{vers} `verse, poem' + 1st
+pers. sg. single\hyp{}poss. \emph{-em} + acc. \emph{-(e)t} \\
+\textbf{verset} \emph{vers} `verse, poem' + acc. \emph{-(e)t} \\
 \textbf{veszek} vb. \emph{vesz} `to take, grab, buy, get, consider, put on'
   + 1st pers. sg. ind. pres. indef. \emph{-ek} \\
 \textbf{veszett} perfective \emph{el-} + vb. \emph{vész}
@@ -2296,15 +2308,16 @@ part. \emph{-t} \\
 \textbf{vidám} adj. `cheerful' \\
 \textbf{vigalommal} literary adj. \emph{víg} `joyful, happy' +
 abstr. noun\hyp{}forming \emph{-alom} + 1st
-pers. sg. poss. single\hyp{}poss. \emph{-om} + instr. \emph{-mal} `with'  \\
+pers. sg. poss. single\hyp{}poss. \emph{-(o)m} + instrumental \emph{-mal} `with'
+\\
 \textbf{vigyázva} vb. \emph{vigyáz} `to protect, pay attention' +
   adv. part. \emph{-va} result of action or simultaneous actions \\
 \textbf{világ} `light (archaic), world' \\
 \textbf{világít} \emph{világ} `light (archaic), world' +
 caus. vb.-forming \emph{-ít} `to make smth ...-like' + 1st
 pers. sg. ind. pres. indef. `to make shine' \\
-\textbf{világokat} \emph{világ} `world' + pl. \emph{-ok} +
-acc. \emph{-at} \\
+\textbf{világokat} \emph{világ} `world' + pl. \emph{-(o)k} +
+acc. \emph{-(a)t} \\
 \textbf{villog} vb. `to flash, to blink' + 3rd
 pers. sg. ind. pres. indef. \\
 \textbf{vissza} adv. `back[wards]' \\
@@ -2319,8 +2332,8 @@ pers. sg. single\hyp{}poss. \emph{-e} \\
 \textbf{viszlek} vb. \emph{visz} `to carry, to take' + 1st
 pers. sg. ind. pres. 2nd obj. \emph{-lek} \\
 \textbf{virág} `flower' \\
-\textbf{virágokat} \emph{virág} `flower' + \emph{-ok} +
-acc. \emph{-at} \\
+\textbf{virágokat} \emph{virág} `flower' + pl. \emph{-(o)k} +
+acc. \emph{-(a)t} \\
 \textbf{virul} vb. `to flower, to flourish' + 3rd
 pers. sg. ind. pres. indef. \\
 \textbf{vizek} \emph{víz} `water' + pl. \emph{-ek} \\
